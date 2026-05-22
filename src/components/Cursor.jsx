@@ -1,10 +1,34 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+
+const isMobileDevice = () => {
+  if (typeof window === 'undefined') return true
+
+  const userAgent = navigator.userAgent || navigator.vendor || window.opera || ''
+  const hasTouch =
+    window.matchMedia?.('(pointer: coarse)').matches ||
+    'ontouchstart' in window ||
+    navigator.maxTouchPoints > 0
+
+  const isSmallScreen = window.innerWidth <= 900
+  const isMobileUA = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+    userAgent
+  )
+
+  return hasTouch || isSmallScreen || isMobileUA
+}
 
 export default function Cursor() {
   const cursorDotRef = useRef(null)
+  const [enabled, setEnabled] = useState(() => !isMobileDevice())
 
   useEffect(() => {
+    if (isMobileDevice()) {
+      setEnabled(false)
+      return
+    }
+
+    setEnabled(true)
     const dot = cursorDotRef.current
     if (!dot) return
 
@@ -75,6 +99,8 @@ export default function Cursor() {
       document.body.style.cursor = previousCursor
     }
   }, [])
+
+  if (!enabled) return null
 
   return createPortal(
     <>

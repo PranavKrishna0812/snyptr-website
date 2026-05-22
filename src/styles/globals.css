@@ -39,6 +39,17 @@ body {
   cursor: none !important;
 }
 
+@media (max-width: 900px) {
+  body,
+  *,
+  *::before,
+  *::after,
+  a,
+  button {
+    cursor: auto !important;
+  }
+}
+
 h1, h2, h3 {
   font-family: 'Bebas Neue', sans-serif;
   letter-spacing: 0.02em;
